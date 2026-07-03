@@ -1,0 +1,1 @@
+{"id":"a3b86627-0c6b-439d-9ee7-9c1046163a9e","specId":"smoke-water","name":"Smoke Water","status":"failed","stage":"checking","attempt":3,"createdAt":1783055044166,"updatedAt":1783055403499,"errors":[{"code":"smoke_unloadable","message":"smoke.test.js could not be loaded: ReferenceError: require is not defined","path":"smoke.test.js"}],"failedAt":"headless-run"}

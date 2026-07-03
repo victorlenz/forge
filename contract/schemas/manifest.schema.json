@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forge.local/schemas/manifest.schema.json",
+  "title": "Artifact Manifest",
+  "description": "Describes a generated bundle (Type A or Type B). Shipped with every artifact; the host reads it before loading.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "icon", "type", "bridgeApiVersion", "requiredOutlets", "entry", "version"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "description": "Short display name shown in the gallery."
+    },
+    "icon": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 65536,
+      "description": "A single emoji, or a data: URI image. No remote URLs."
+    },
+    "type": {
+      "enum": ["A", "B"],
+      "description": "A = web mini-app (artifact.html); B = native config (config.json)."
+    },
+    "bridgeApiVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "BRIDGE_API_VERSION the artifact targets. Host refuses versions it does not implement."
+    },
+    "requiredOutlets": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/outletName" },
+      "uniqueItems": true,
+      "description": "Outlets the artifact actually uses. Must be a subset of the spec's requiredOutlets."
+    },
+    "requiredEndpoints": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+      },
+      "uniqueItems": true,
+      "description": "forge.http binding names the artifact calls. Must be a subset of the spec's requiredEndpoints. Omit or [] if the artifact makes no external calls."
+    },
+    "entry": {
+      "type": "string",
+      "description": "Bundle entry file.",
+      "enum": ["artifact.html", "config.json"]
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Semantic version of this artifact, e.g. 1.0.0."
+    }
+  },
+  "$defs": {
+    "outletName": {
+      "enum": ["storage", "notifications", "callBlocker"],
+      "description": "Known outlet names. Extend as outlets are added (new contract version)."
+    }
+  }
+}

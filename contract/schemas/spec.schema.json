@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forge.local/schemas/spec.schema.json",
+  "title": "Mini-app Spec",
+  "description": "Machine-readable spec produced from the approved chat PRD. Sent from the phone to the server and placed in the codegen workspace as spec.json. This is the coding agent's brief.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["specVersion", "id", "name", "type", "summary", "requiredOutlets"],
+  "properties": {
+    "specVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Spec schema version, for migration."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+      "description": "Stable slug; also the storage namespace for a Type A app."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+    },
+    "type": {
+      "enum": ["A", "B"],
+      "description": "A = web mini-app; B = native config."
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "description": "What the mini-app does and how it should behave, in plain language."
+    },
+    "requiredOutlets": {
+      "type": "array",
+      "items": { "enum": ["storage", "notifications", "callBlocker"] },
+      "uniqueItems": true,
+      "description": "Outlets the mini-app needs. Checked against the device capability manifest before generation."
+    },
+    "requiredEndpoints": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/bindingName" },
+      "uniqueItems": true,
+      "description": "Named forge.http bindings the app calls (e.g. \"weather\"). Each must be configured on the server; an unconfigured binding yields a 'request from admin' message, never a broken artifact."
+    },
+    "acceptance": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Testable statements the artifact must satisfy; guide the agent's smoke tests."
+    },
+    "typeBConfig": {
+      "type": "object",
+      "description": "For type B only: outlet-specific intent (e.g. call-blocker number patterns). Validated against that outlet's schema, not here.",
+      "additionalProperties": true
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "type": { "const": "B" } } },
+      "then": { "required": ["typeBConfig"] }
+    }
+  ],
+  "$defs": {
+    "bindingName": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+      "description": "Slug identifying a server-configured forge.http endpoint binding."
+    }
+  }
+}

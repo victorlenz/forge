@@ -1,0 +1,15 @@
+[
+  {
+    "name": "weather",
+    "baseUrl": "https://api.open-meteo.com/v1/",
+    "allowedMethods": ["GET"],
+    "rateLimitPerMinute": 30
+  },
+  {
+    "name": "example-keyed",
+    "baseUrl": "https://api.example.com/",
+    "allowedMethods": ["GET", "POST"],
+    "auth": { "type": "header", "name": "X-API-Key", "secretRef": "EXAMPLE_API_KEY" },
+    "rateLimitPerMinute": 60
+  }
+]

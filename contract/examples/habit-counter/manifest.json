@@ -1,0 +1,9 @@
+{
+  "name": "Habit Counter",
+  "icon": "✅",
+  "type": "A",
+  "bridgeApiVersion": 1,
+  "requiredOutlets": ["storage"],
+  "entry": "artifact.html",
+  "version": "1.0.0"
+}

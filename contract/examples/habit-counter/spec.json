@@ -1,0 +1,14 @@
+{
+  "specVersion": 1,
+  "id": "habit-counter",
+  "name": "Habit Counter",
+  "type": "A",
+  "summary": "A single-habit tally. Shows a count, a + button to increment, and a reset button. The count persists across launches. Works offline.",
+  "requiredOutlets": ["storage"],
+  "acceptance": [
+    "The current count is displayed on load, defaulting to 0 on first run.",
+    "Pressing + increments the count and persists it.",
+    "Pressing reset sets the count to 0 and persists it.",
+    "The count survives closing and reopening the app."
+  ]
+}

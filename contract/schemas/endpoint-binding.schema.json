@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forge.local/schemas/endpoint-binding.schema.json",
+  "title": "Endpoint Binding (server-side config)",
+  "description": "How the owner configures one forge.http binding on the server. This is SERVER configuration, never shipped to the device: it holds the real host and any API key. A mini-app references a binding only by its name; the proxy resolves it here, injects credentials, enforces the allowlist, and forwards the request.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "baseUrl"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+      "description": "Binding slug the mini-app calls, e.g. \"weather\"."
+    },
+    "baseUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://",
+      "description": "Real base URL. HTTPS only. A request's path is appended to this; the app cannot override the host."
+    },
+    "allowedMethods": {
+      "type": "array",
+      "items": { "enum": ["GET", "POST", "PUT", "PATCH", "DELETE"] },
+      "uniqueItems": true,
+      "default": ["GET"],
+      "description": "HTTP methods the proxy will forward for this binding."
+    },
+    "auth": {
+      "description": "Credential injected server-side. Never leaves the server. Reference a secret by name; do not inline the value in committed config.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "secretRef"],
+      "properties": {
+        "type": {
+          "enum": ["header", "query", "bearer"],
+          "description": "How the credential is attached to the outbound request."
+        },
+        "name": {
+          "type": "string",
+          "description": "Header or query-parameter name (required for type header/query)."
+        },
+        "secretRef": {
+          "type": "string",
+          "description": "Name of the secret in the server's secret store holding the credential value."
+        }
+      }
+    },
+    "rateLimitPerMinute": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Optional per-binding rate cap enforced by the proxy."
+    }
+  }
+}
